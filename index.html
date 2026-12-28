@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biotic Resistance in Freshwater: Three Studies Compared</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Biotic resistance in freshwater ecosystems</h1>
+    <p id="statement"></p>
+    <p class="muted" id="origin"></p>
+    <p class="muted">Each study is read through four questions: <b>H</b>ypothesis, <b>O</b>perationalization, <b>C</b>ontext and <b>E</b>vidence. Click any blue reference to see the exact passage and the page of the paper it comes from.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. The three papers</h2>
+      <p class="muted">Choose a paper, then step through H, O, C and E.</p>
+      <div class="filters" id="paperTabs"></div>
+      <article id="paper"></article>
+    </section>
+
+    <section id="differences">
+      <h2>2. How the studies differ</h2>
+      <p class="muted">All three studies side by side. Click a study to highlight it everywhere; click a reference or a dot to see the source passage.</p>
+      <div class="legend" id="legend"></div>
+      <div id="map"></div>
+
+      <h3 class="band measurement">Differences in measurement <small>the same idea, measured with a different yardstick</small></h3>
+      <table id="measurement"></table>
+
+      <h3 class="band meaning">Differences in meaning <small>the studies claim something different; dots apart mean the hypothesis itself differs</small></h3>
+      <div id="meaning"></div>
+    </section>
+
+    <section>
+      <h2>References</h2>
+      <ol id="references"></ol>
+    </section>
+  </main>
+
+  <dialog id="source"></dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

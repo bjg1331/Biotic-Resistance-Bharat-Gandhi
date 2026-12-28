@@ -1,0 +1,111 @@
+:root {
+  --text: #1f2933;
+  --muted: #616e7c;
+  --border: #d9e2ec;
+  --accent: #1f6f8b;
+  --bg: #f7f9fb;
+  --blue: #6c8ebf;   /* measurement, chart bars */
+  --amber: #d79b00;  /* meaning, highlighted bar */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+header, main { max-width: 1150px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 28px; }
+h1 { margin-bottom: 4px; }
+h2 { margin-top: 40px; font-size: 1.25rem; }
+section { margin-bottom: 20px; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+button { font: inherit; cursor: pointer; }
+
+/* Tab buttons */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.filters button { border: 1px solid var(--border); background: #fff; padding: 6px 14px; border-radius: 20px; }
+.filters button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.badge { color: #fff; font-size: 0.75rem; padding: 1px 8px; border-radius: 10px; }
+.ref { color: var(--accent); font-size: 0.85rem; background: none; border: 0; padding: 0; text-decoration: underline; }
+
+/* 1. The three papers */
+#paper { background: #fff; border: 1px solid var(--border); padding: 18px 22px; }
+#paper h3 { margin: 0 0 4px; }
+.lead { font-size: 1.05rem; }
+.paper-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 12px 0; }
+.facts { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; margin: 0; font-size: 0.92rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+blockquote { margin: 0 0 10px; padding: 8px 12px; border-left: 4px solid var(--accent); background: var(--bg); font-style: italic; }
+.quote-label { display: block; font-style: normal; color: var(--muted); }
+.flow { display: flex; align-items: center; gap: 10px; }
+.flow .box { flex: 1; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 0.9rem; }
+.arrow { font-size: 1.6rem; color: var(--accent); }
+.step { border-top: 1px solid var(--border); padding-top: 4px; }
+.step h4 { margin: 10px 0 4px; }
+.step li { margin-bottom: 4px; }
+
+.chart { margin: 16px 0 8px; }
+.chart figcaption { font-size: 0.92rem; margin-bottom: 8px; }
+.bar-row { display: grid; grid-template-columns: 210px 1fr 50px; gap: 8px; align-items: center; font-size: 0.85rem; margin-bottom: 4px; }
+.track { background: var(--bg); height: 14px; }
+.bar { background: var(--blue); height: 100%; }
+.bar.hl { background: var(--amber); }
+
+/* Source popup (padding sits on the inner body, so a click on the dialog element itself is a backdrop click) */
+dialog { width: min(720px, 94vw); max-height: 92vh; border: 1px solid var(--border); border-radius: 8px; padding: 0; }
+dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+.dialog-body { padding: 18px 22px; }
+.dialog-body h3 { margin: 0 24px 10px 0; font-size: 1rem; }
+.dialog-body blockquote { font-style: normal; }
+.close { position: absolute; top: 10px; right: 14px; font-size: 1.5rem; background: none; border: 0; }
+
+/* 2. How the studies differ */
+.legend { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.chip { border: 1px solid var(--border); background: #fff; border-radius: 20px; padding: 5px 12px; font-size: 0.9rem; }
+.chip small { color: var(--muted); }
+.dot, .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
+.dot { border-radius: 50%; }
+.swatch { border-radius: 2px; opacity: 0.5; }
+.faded { opacity: 0.2; }
+
+#map { max-width: 820px; margin: 0 auto; background: #fff; border: 1px solid var(--border); padding: 12px; }
+#map svg { width: 100%; display: block; }
+.land { fill: #dde3ea; stroke: #dde3ea; stroke-width: 0.5; }
+.land-tint { opacity: 0.18; }
+.land-tint.faded { opacity: 0; }
+.site circle { fill: currentColor; }
+.site .halo { opacity: 0.25; }
+.site text { font-size: 15px; font-weight: 600; fill: var(--text); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.map-caption { margin: 8px 0 0; font-size: 0.9rem; }
+.land-tint, .site, .map-caption, th, td, .chip, .study-dot { transition: opacity 0.3s; }
+
+.band { margin: 28px 0 10px; padding-left: 10px; border-left: 5px solid; font-size: 1.05rem; }
+.band small { display: block; font-weight: normal; color: var(--muted); font-size: 0.85rem; }
+.band.measurement { border-color: var(--blue); }
+.band.meaning { border-color: var(--amber); }
+
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; font-size: 0.9rem; }
+tr th:first-child { width: 230px; }
+th small, .track-label small { display: block; font-weight: normal; color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+
+.track-row { display: grid; grid-template-columns: 230px 1fr; gap: 16px; align-items: center; background: #fff; border: 1px solid var(--border); padding: 10px 12px; margin-bottom: 8px; }
+.track-label { font-size: 0.9rem; }
+.axis { display: grid; position: relative; }
+.axis::before { content: ""; position: absolute; left: 0; right: 0; top: 17px; border-top: 2px solid var(--border); }
+.stop { text-align: center; }
+.stop span { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+.dots { display: flex; justify-content: center; align-items: center; gap: 4px; min-height: 34px; }
+.study-dot { position: relative; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; color: #fff; font-weight: 700; font-size: 0.8rem; box-shadow: 0 0 0 1px var(--border); }
+
+@media (max-width: 800px) {
+  .paper-grid, .track-row { grid-template-columns: 1fr; }
+}
